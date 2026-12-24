@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-seal"
+version = "1.0.0"
+description = "Verifiable MCP tool-poisoning auditor with Arweave permanent attestation receipts and Nosana decentralized GPU job specs"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Kent", email = "0xnut6@mail.grokbot.com"}]
+keywords = ["mcp", "ai-security", "arweave", "nosana", "decentralized-ai", "verifiable-ai"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+mcp-seal = "mcp_seal.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mcp_seal*"]

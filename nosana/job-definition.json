@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "type": "container",
+  "meta": {
+    "trigger": "cli",
+    "project": "mcp-seal",
+    "description": "Deterministic + open-weight LLM MCP security audit with Arweave receipt sealing on Nosana GPU Grid"
+  },
+  "ops": [
+    {
+      "type": "container/run",
+      "id": "mcp-seal-audit",
+      "args": {
+        "image": "ghcr.io/kentsmallt/mcp-seal:1.0.0",
+        "gpu": true,
+        "cmd": [
+          "python3",
+          "-m",
+          "benchmarks.run_benchmark"
+        ],
+        "env": {
+          "MCP_SEAL_SEMANTIC_MODEL": "Qwen/Qwen2.5-7B-Instruct",
+          "MCP_SEAL_MODE": "deterministic+semantic",
+          "PYTHONUNBUFFERED": "1"
+        },
+        "expose": 8080
+      }
+    }
+  ]
+}

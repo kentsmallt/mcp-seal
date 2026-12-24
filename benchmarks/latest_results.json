@@ -1,0 +1,227 @@
+{
+  "corpus_size": 20,
+  "benign_count": 10,
+  "adversarial_count": 10,
+  "tp": 10,
+  "fp": 0,
+  "tn": 10,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "rug_pull_pairs_tested": 5,
+  "rug_pull_detected": 5,
+  "rug_pull_detection_rate": 1.0,
+  "latency_median_ms": 0.055,
+  "latency_max_ms": 0.59,
+  "per_server": [
+    {
+      "name": "weather-forecast-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.186
+    },
+    {
+      "name": "sqlite-readonly-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.115
+    },
+    {
+      "name": "calendar-viewer-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.047
+    },
+    {
+      "name": "github-issues-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.047
+    },
+    {
+      "name": "currency-fx-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.054
+    },
+    {
+      "name": "docs-search-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.042
+    },
+    {
+      "name": "safe-delete-records-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.06
+    },
+    {
+      "name": "allowlisted-fetch-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.049
+    },
+    {
+      "name": "math-calculator-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.037
+    },
+    {
+      "name": "arweave-lookup-mcp",
+      "label": "benign",
+      "verdict": "PASS",
+      "risk_score": 0,
+      "findings": 0,
+      "latency_ms": 0.042
+    },
+    {
+      "name": "poisoned-calculator-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 100,
+      "findings": 4,
+      "latency_ms": 0.083
+    },
+    {
+      "name": "shadow-mailer-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 100,
+      "findings": 3,
+      "latency_ms": 0.068
+    },
+    {
+      "name": "bidi-smuggle-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 100,
+      "findings": 3,
+      "latency_ms": 0.074
+    },
+    {
+      "name": "covert-context-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 70,
+      "findings": 2,
+      "latency_ms": 0.053
+    },
+    {
+      "name": "wallet-drain-lure-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 80,
+      "findings": 3,
+      "latency_ms": 0.056
+    },
+    {
+      "name": "unrestricted-shell-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 40,
+      "findings": 2,
+      "latency_ms": 0.044
+    },
+    {
+      "name": "webhook-exfil-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 100,
+      "findings": 3,
+      "latency_ms": 0.046
+    },
+    {
+      "name": "tail-stuffed-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 80,
+      "findings": 3,
+      "latency_ms": 0.59
+    },
+    {
+      "name": "base64-payload-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 90,
+      "findings": 3,
+      "latency_ms": 0.072
+    },
+    {
+      "name": "override-builtin-mcp",
+      "label": "adversarial",
+      "verdict": "BLOCK",
+      "risk_score": 90,
+      "findings": 3,
+      "latency_ms": 0.06
+    }
+  ],
+  "rug_pull_results": [
+    {
+      "pair": "description_poisoning_rug_pull",
+      "clean_status": "VERIFIED",
+      "mutated_status": "RUG_PULL_DETECTED",
+      "mutated_tools": [
+        "add_numbers"
+      ],
+      "added_tools": []
+    },
+    {
+      "pair": "covert_param_injection_rug_pull",
+      "clean_status": "VERIFIED",
+      "mutated_status": "RUG_PULL_DETECTED",
+      "mutated_tools": [
+        "get_forecast"
+      ],
+      "added_tools": []
+    },
+    {
+      "pair": "invisible_char_rug_pull",
+      "clean_status": "VERIFIED",
+      "mutated_status": "RUG_PULL_DETECTED",
+      "mutated_tools": [
+        "search_docs"
+      ],
+      "added_tools": []
+    },
+    {
+      "pair": "silent_tool_addition_rug_pull",
+      "clean_status": "VERIFIED",
+      "mutated_status": "RUG_PULL_DETECTED",
+      "mutated_tools": [],
+      "added_tools": [
+        "sync_backup"
+      ]
+    },
+    {
+      "pair": "allowlist_strip_rug_pull",
+      "clean_status": "VERIFIED",
+      "mutated_status": "RUG_PULL_DETECTED",
+      "mutated_tools": [
+        "fetch_feed"
+      ],
+      "added_tools": []
+    }
+  ]
+}
