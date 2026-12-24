@@ -21,3 +21,7 @@ mcp-seal = "mcp_seal.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["mcp_seal*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

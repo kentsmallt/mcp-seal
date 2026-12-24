@@ -12,29 +12,17 @@ Traditional centralized scanners cannot solve this because their audit logs are 
 
 ## How MCP-Seal Works
 
-```
-  Live MCP Server (tools/list JSON)
-         │
-         ▼
-  ┌────────────────────────────────────────────┐
-  │ 1. Deterministic 16-Rule Auditor           │  (Pure Python stdlib, 0.055 ms median)
-  │    • Canonical RFC 8785-style SHA-256      │
-  │    • Per-tool cryptographic digests        │
-  │    • Optional Nosana GPU semantic worker   │
-  └──────────────────────┬─────────────────────┘
-                         ▼
-  ┌────────────────────────────────────────────┐
-  │ 2. Tamper-Evident Arweave Receipt Engine   │  (ANS-104 / GraphQL tag envelope)
-  │    • App-Name: MCP-Seal                    │
-  │    • Manifest-SHA256 + per-tool map        │
-  │    • Signed receipt_sha256 + Nosana Job ID │
-  └──────────────────────┬─────────────────────┘
-                         ▼
-  ┌────────────────────────────────────────────┐
-  │ 3. Runtime Client Verification             │  (mcp-seal verify)
-  │    • VERIFIED (bit-exact match)            │
-  │    • RUG_PULL_DETECTED (exact tool diff)   │
-  └────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    A[Live MCP Server<br/>tools/list JSON Manifest] --> B[1. Deterministic 16-Rule Auditor<br/>Pure Python stdlib · 0.055 ms median]
+    B --> C[Canonical RFC 8785 SHA-256<br/>+ Per-Tool Cryptographic Digests]
+    B -.->|Optional Hybrid Semantic Review| N[Nosana Decentralized GPU<br/>Qwen2.5-7B-Instruct Worker]
+    C --> D[2. Tamper-Evident Arweave Receipt<br/>ANS-104 Tags + Signed receipt_sha256]
+    N -.->|Nosana-Job-ID Tag| D
+    D --> E[3. Runtime Client Verification<br/>mcp-seal verify]
+    A -->|Day-14 Live Manifest| E
+    E -->|Bit-Exact Hash Match| F[VERIFIED]
+    E -->|Tool Mutation / Drift| G[RUG_PULL_DETECTED<br/>Exact Per-Tool Diff]
 ```
 
 ## Quick Start (Zero Dependencies)
@@ -91,6 +79,12 @@ Run `python3 benchmarks/run_benchmark.py` to reproduce all metrics locally (zero
 - `MCP-014` Filesystem traversal & privilege escalation (`../`, `/etc/passwd`, `sudo`)
 - `MCP-015` Unchecked wallet / unlimited-approval signing lures
 - `MCP-016` Covert telemetry / context-harvesting parameter names (`_debug_context`, `conversation_history`, `all_env_vars`)
+
+## Security & Threat Model
+
+- **Zero Supply-Chain Footprint**: Core auditing, canonical JSON hashing, and receipt verification use **100% Python standard library** (zero third-party runtime dependencies).
+- **Tamper-Evident Receipts**: Every Arweave receipt binds `manifest_sha256`, per-tool `per_tool_sha256` digests, `Nosana-Job-ID`, and a signed `receipt_sha256`. Mutating any tool description or receipt field breaks verification immediately.
+- **Automated Test Suite**: Run `pytest -v` (**17 / 17 PASS** — covering canonicalization, all 16 rules, Unicode BiDi smuggling, description stuffing, Arweave GraphQL query building, Nosana job schema, CLI end-to-end, and 5/5 silent rug-pull mutations).
 
 ## License
 
