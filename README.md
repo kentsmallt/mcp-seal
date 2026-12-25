@@ -89,3 +89,11 @@ Run `python3 benchmarks/run_benchmark.py` to reproduce all metrics locally (zero
 ## License
 
 MIT License — see `LICENSE`.
+
+## Related tools by the same author
+
+MCP-Seal is maintained by Kent (@0xnut6). Related MCP security tools:
+
+- Free browser MCP config auditor (client-side, no upload): https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/
+- Cloud / scheduled batch audits of `mcp.json` and MCP repos: [MCP Security Auditor on Apify](https://apify.com/0xnut6/apify-mcp-security-auditor?utm_source=github&utm_medium=readme)
+- Offline CI/CD kits: [AI DevSecOps Pro Bundle on Gumroad](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=github&utm_medium=readme)
